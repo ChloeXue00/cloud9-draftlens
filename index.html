@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DraftLens is an evidence-backed Fearless Draft preparation workspace.">
+  <title>DraftLens · Draft preparation</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="shell bar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>DraftLens</span></div>
+    <div class="actions">
+      <button id="import" type="button">Import JSON</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="export" type="button" class="primary">Export brief ↗</button>
+    </div>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div><p class="eyebrow">DRAFT PREPARATION</p><h1 id="title">Draft vs. <span id="opponent">Northstar</span></h1>
+      <p class="source" id="source"></p></div>
+      <div class="format"><span class="dot"></span> HARD FEARLESS <span class="divider"></span> BEST OF 5</div>
+    </section>
+    <p id="status" role="status" hidden></p>
+    <section class="scenario" aria-labelledby="series-title">
+      <div class="series-head"><div><h2 id="series-title">Series scenario</h2><p>Earlier picks are unavailable to both teams.</p></div>
+        <button type="button" data-open="editor">Edit current draft</button></div>
+      <nav id="games" aria-label="Scenario games"></nav>
+      <div class="metrics">
+        <div><span>Carryover picks</span><strong id="carried"></strong></div>
+        <div><span>Current restrictions</span><strong id="current"></strong></div>
+        <div><span>Historical games</span><strong id="sample"></strong></div>
+      </div>
+    </section>
+    <div class="work">
+     <section class="board" aria-labelledby="board-title">
+       <div class="board-head"><div><h2 id="board-title">Role contingencies</h2><p>Comfort order drives our shortlist. Open a repeat pick to see its evidence.</p></div></div>
+       <div class="columns" aria-hidden="true"><span>ROLE</span><span>OUR COMFORT POOL</span><span>OPPONENT REPEAT PICK</span></div>
+       <div id="roles"></div>
+     </section>
+     <aside>
+       <section class="panel" aria-labelledby="history-title">
+         <h2 id="history-title">History scope</h2>
+         <div class="filters"><label>Patch<select id="patch"></select></label><label>Opponent side<select id="side"><option value="">Both sides</option><option>Blue</option><option>Red</option></select></label></div>
+         <p id="coverage"></p>
+         <h3>Most frequent bans</h3><div id="historic-bans"></div>
+       </section>
+       <section class="panel" aria-labelledby="restrictions-title">
+         <h2 id="restrictions-title">Why a pick is blocked</h2>
+         <div id="restrictions"></div>
+       </section>
+       <button type="button" id="workspace" class="subtle">Download workspace JSON ↓</button>
+       <button type="button" id="reset" class="subtle">Reset to synthetic example</button>
+     </aside>
+    </div>
+    <footer>DraftLens is an independent pre-match preparation prototype. DraftLens isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</footer>
+  </main>
+  <dialog id="evidence" aria-labelledby="evidence-title"><form method="dialog"><button class="close" aria-label="Close evidence">×</button></form>
+    <p class="eyebrow">MATCH EVIDENCE</p><h2 id="evidence-title"></h2><p id="evidence-note"></p><ul id="evidence-rows"></ul>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form method="dialog"><button class="close" aria-label="Close draft editor">×</button></form>
+    <p class="eyebrow">SERIES SCENARIO</p><h2 id="editor-title"></h2>
+    <p>Enter locked picks by role and comma-separated bans. Finish both lineups to unlock the next game.</p>
+    <form id="edit-form"><div id="edit-picks"></div><label>Current bans<input id="edit-bans" type="text" maxlength="770"></label>
+      <p id="edit-error" role="alert" hidden></p><button class="primary" type="submit">Apply scenario</button>
+    </form>
+  </dialog>
+</body>
+</html>
