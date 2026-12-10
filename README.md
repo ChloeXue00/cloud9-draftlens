@@ -39,3 +39,7 @@ python3 tools/import_history.py workspace.json match-picks.csv --opponent Norths
 ```
 
 Import the resulting JSON. The CSV script preserves your existing series and comfort pool from the input workspace, so review them for the new opponent.
+
+## JetBrains development workflow
+
+PyCharm Community Edition 2025.2.5 formatted the Python CSV converter and inspected it using the checked-in DraftLens profile. Its type checker flagged ambiguous inference in the nested game dictionaries. Explicit `TypedDict` records for picks and games clarify the schema. A CSV round trip retained all six fixture games and 60 picks, and the converter rejected a file with an incomplete lineup. Use `inspect.sh` from PyCharm with `.idea/inspectionProfiles/DraftLens.xml` and the `tools` folder to repeat the static analysis.

@@ -1,0 +1,9 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="DraftLens" />
+    <inspection_tool class="PyUnusedLocal" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="PyUnresolvedReferences" enabled="true" level="WARNING" enabled_by_default="true" />
+    <inspection_tool class="PyPep8" enabled="true" level="WEAK WARNING" enabled_by_default="true" />
+    <inspection_tool class="PyBroadException" enabled="true" level="WARNING" enabled_by_default="true" />
+  </profile>
+</component>
